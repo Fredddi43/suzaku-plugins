@@ -12,7 +12,7 @@ original code written for Suzaku's own `plugin.json` format and `AppAction` engi
 | [`curation-sprint`](plugins/curation-sprint) | 1.0.0 | BatchMacro, ToolbarAction, ContextMenu, CommandHook | Unseen videos/images, favorite images by file size, mark selection reviewed, clear & reset workspace | python3 |
 | [`color-mood-filters`](plugins/color-mood-filters) | 1.0.0 | ToolbarAction, BatchMacro, CommandHook | High-rating portraits, landscape cinematography, GIF loop deck, recent imports, golden hour / deep blue / noir color moods | python3 |
 | [`library-stats-exporter`](plugins/library-stats-exporter) | 1.1.0 | CommandHook, ToolbarAction | Toast summary of the current view; optional Markdown or JSON report | python3 |
-| [`batch-tag-cleanup`](plugins/batch-tag-cleanup) | 1.0.0 | CommandHook, ContextMenu, InspectorPanel | Replaces alias tags, strips retired tags and marks the selection, driven by an editable `rules.json` | python3 |
+| [`batch-tag-cleanup`](plugins/batch-tag-cleanup) | 1.0.0 | CommandHook, ContextMenu, InspectorPanel | Strips retired tags listed in an editable `rules.json` from the selection and marks it (remove-only) | python3 |
 | [`nord-arctic-theme`](plugins/nord-arctic-theme) | 1.1.0 | ThemeOverride | Polar slate surfaces, frost-cyan accent | — |
 | [`tokyo-night-theme`](plugins/tokyo-night-theme) | 1.0.0 | ThemeOverride | Deep indigo ink, sakura-pink accent, cyan fills | — |
 | [`catppuccin-mocha-theme`](plugins/catppuccin-mocha-theme) | 1.0.0 | ThemeOverride | Warm espresso surfaces, lavender accent, mauve fills | — |
@@ -67,7 +67,7 @@ surface the plugin declares:
 | `ThemeOverride` | Badge only; the `theme_override` block is applied whenever the plugin is enabled |
 | `AutoTagger`, `BatchMacro`, `CommandHook` | Badges shown in Settings → Plugins |
 
-All actions can also be run from Settings → Plugins, the Assistant, and MCP (`manage_plugin`).
+All actions can also be run from Settings → Plugins and the Assistant. MCP (`manage_plugin`) can run declarative actions only, never script hooks.
 
 ## Writing a plugin
 

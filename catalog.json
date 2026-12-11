@@ -14,7 +14,7 @@
         "ContextMenu",
         "InspectorPanel"
       ],
-      "description": "Normalizes tags on the selection from an editable rules.json: replaces alias tags with canonical ones, strips retired tags, and marks cleaned items. Preview first; never trashes, renames or rates. Needs python3 on PATH.",
+      "description": "Strips retired tags (listed in an editable rules.json) from the selection and marks cleaned items. Remove-only: it cannot see per-item tags, so it never adds replacement tags. Preview first; never trashes, renames or rates. Needs python3 on PATH.",
       "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/plugin.json",
       "files": [
         {

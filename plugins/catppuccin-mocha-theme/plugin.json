@@ -7,7 +7,7 @@
   "capabilities": ["ThemeOverride"],
   "theme_override": {
     "accent": "#C3A6F0",
-    "accent_fill": "#9C7BD1",
+    "accent_fill": "#7F57C2",
     "bg": "#1C1715",
     "surface": "#261F1C",
     "sidebar": "#211A18",

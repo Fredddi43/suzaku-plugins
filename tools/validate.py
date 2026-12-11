@@ -91,6 +91,13 @@ def main():
                         errors.append(f"{tag}: missing toast/actions")
                     for e in hook_v.iter_errors(out):
                         errors.append(f"{tag}: {e.json_path}: {e.message[:200]}")
+                    if m["id"] == "batch-tag-cleanup":
+                        for act in out.get("actions", []):
+                            mark = json.loads((mp.parent / "rules.json").read_text(encoding="utf-8")).get("mark_tag") or ""
+                            if act.get("add_tags", []) != ([mark] if mark else []):
+                                errors.append(f"{tag}: must add only the mark tag, got {act.get('add_tags')}")
+                            if "item_ids" in act:
+                                errors.append(f"{tag}: must target the live selection (no item_ids)")
                     print(f"  {tag}: {len(out.get('actions', []))} action(s) · {out.get('toast', '')[:110]}")
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     checks += 1

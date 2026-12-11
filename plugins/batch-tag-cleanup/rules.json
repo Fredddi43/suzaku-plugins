@@ -1,15 +1,9 @@
 {
-  "_comment": "Edit freely. 'aliases' maps a tag you want to retire to its canonical replacement. 'remove' lists tags to strip. Use full tag names: Suzaku matches a removed tag by exact name first and falls back to the first tag that starts with the name, so short names can hit a longer tag.",
-  "aliases": {
-    "black-and-white": "monochrome",
-    "greyscale": "monochrome",
-    "wallpapers": "wallpaper",
-    "screen-shot": "screenshot",
-    "reference-photo": "reference"
-  },
+  "_comment": "Edit freely. 'remove' lists retired tags to strip from the selected items; 'mark_tag' is added to every item apply-rules touches (set it to \"\" to skip). Use full tag names: Suzaku matches a removed tag by exact name first and falls back to the first tag that starts with the name, so short names can hit a longer tag. Names shorter than 4 characters are skipped.",
   "remove": [
     "temp-import",
-    "to-delete-later"
+    "to-delete-later",
+    "needs-retag"
   ],
   "mark_tag": "tags-cleaned"
 }
