@@ -1,0 +1,17 @@
+{
+  "id": "solarized-studio-theme",
+  "name": "Solarized Studio Theme",
+  "version": "1.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Original low-fatigue deep-teal palette with amber accents and teal fills, inspired by precision terminal color schemes. Applies to the dark appearance (accent colors apply in both). Enable one theme plugin at a time.",
+  "capabilities": ["ThemeOverride"],
+  "theme_override": {
+    "accent": "#E0A526",
+    "accent_fill": "#23988C",
+    "bg": "#0A2129",
+    "surface": "#10303A",
+    "sidebar": "#0D2830",
+    "card": "#163A45"
+  },
+  "actions": []
+}

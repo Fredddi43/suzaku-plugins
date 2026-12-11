@@ -1,15 +1,27 @@
 {
   "id": "library-stats-exporter",
-  "name": "Library View Summary Hook",
-  "version": "1.0.0",
-  "author": "Suzaku",
-  "description": "Example external script hook summarizing the current Suzaku selection and library view.",
+  "name": "Library Stats Exporter",
+  "version": "1.1.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Summarizes the current view (matching vs. total items, selection, active filters, sort, layout) as a toast, and can save the summary as a Markdown or JSON report. Read-only; needs python3 on PATH.",
   "capabilities": ["CommandHook", "ToolbarAction"],
   "actions": [
     {
       "id": "summarize-view",
       "label": "Summarize Current View",
-      "description": "Reports active view, total items, and selection count via a Python stdin/stdout hook.",
+      "description": "Shows matching/total items, selection count and active filters as a toast.",
+      "command": ["python3", "export.py"]
+    },
+    {
+      "id": "export-markdown",
+      "label": "Export View Report (Markdown)",
+      "description": "Writes suzaku-view-<timestamp>.md to $SUZAKU_REPORT_DIR or <temp>/suzaku-reports and shows the path.",
+      "command": ["python3", "export.py"]
+    },
+    {
+      "id": "export-json",
+      "label": "Export View Report (JSON)",
+      "description": "Writes the summary plus the full state snapshot as suzaku-view-<timestamp>.json to $SUZAKU_REPORT_DIR or <temp>/suzaku-reports.",
       "command": ["python3", "export.py"]
     }
   ]

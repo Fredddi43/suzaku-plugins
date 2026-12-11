@@ -1,0 +1,28 @@
+{
+  "id": "batch-tag-cleanup",
+  "name": "Batch Tag Cleanup",
+  "version": "1.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Normalizes tags on the selection from an editable rules.json: replaces alias tags with canonical ones, strips retired tags, and marks cleaned items. Preview first; never trashes, renames or rates. Needs python3 on PATH.",
+  "capabilities": ["CommandHook", "ContextMenu", "InspectorPanel"],
+  "actions": [
+    {
+      "id": "preview-rules",
+      "label": "Preview Tag Cleanup",
+      "description": "Shows how many tags apply-rules would add and remove for the selection. Changes nothing.",
+      "command": ["python3", "cleanup.py"]
+    },
+    {
+      "id": "apply-rules",
+      "label": "Apply Tag Cleanup Rules",
+      "description": "Adds canonical tags, removes alias and retired tags from rules.json, and adds the mark tag to every selected item.",
+      "command": ["python3", "cleanup.py"]
+    },
+    {
+      "id": "mark-cleaned",
+      "label": "Mark Tags Cleaned",
+      "description": "Only adds the mark tag (default `tags-cleaned`) to the selection.",
+      "command": ["python3", "cleanup.py"]
+    }
+  ]
+}

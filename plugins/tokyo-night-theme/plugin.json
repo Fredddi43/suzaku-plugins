@@ -1,0 +1,17 @@
+{
+  "id": "tokyo-night-theme",
+  "name": "Tokyo Night Theme",
+  "version": "1.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Original deep indigo-ink palette with electric sakura-pink accents and cyan fills, inspired by neon city nights. Applies to the dark appearance (accent colors apply in both). Enable one theme plugin at a time.",
+  "capabilities": ["ThemeOverride"],
+  "theme_override": {
+    "accent": "#F28FB8",
+    "accent_fill": "#3FB8D9",
+    "bg": "#12131F",
+    "surface": "#1B1D2E",
+    "sidebar": "#161827",
+    "card": "#222539"
+  },
+  "actions": []
+}

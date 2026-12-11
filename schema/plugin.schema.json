@@ -1,21 +1,43 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/schema/plugin.schema.json",
   "title": "Suzaku Plugin Manifest",
   "type": "object",
-  "required": ["id", "name", "version", "author", "description"],
+  "required": [
+    "id",
+    "name",
+    "version",
+    "author",
+    "description"
+  ],
+  "additionalProperties": false,
   "properties": {
+    "$schema": {
+      "type": "string"
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
     },
-    "name": { "type": "string", "minLength": 1 },
-    "version": { "type": "string", "minLength": 1 },
-    "author": { "type": "string", "minLength": 1 },
-    "description": { "type": "string" },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+([-+].+)?$"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
     "capabilities": {
       "type": "array",
+      "uniqueItems": true,
       "items": {
-        "type": "string",
         "enum": [
           "ThemeOverride",
           "ToolbarAction",
@@ -28,32 +50,733 @@
       }
     },
     "theme_override": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "#RRGGBB colors. accent/accent_fill apply in both appearances; bg/surface/sidebar/card only in dark mode.",
       "properties": {
-        "accent": { "type": ["string", "null"] },
-        "accent_fill": { "type": ["string", "null"] },
-        "bg": { "type": ["string", "null"] },
-        "surface": { "type": ["string", "null"] },
-        "sidebar": { "type": ["string", "null"] },
-        "card": { "type": ["string", "null"] }
+        "accent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        },
+        "accent_fill": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        },
+        "bg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        },
+        "surface": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        },
+        "sidebar": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        },
+        "card": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        }
       }
     },
     "actions": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["id", "label", "description"],
-        "properties": {
-          "id": { "type": "string" },
-          "label": { "type": "string" },
-          "description": { "type": "string" },
-          "action": { "type": ["object", "null"] },
-          "command": {
-            "type": "array",
-            "items": { "type": "string" }
+        "$ref": "#/$defs/plugin_action"
+      }
+    }
+  },
+  "$defs": {
+    "plugin_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/app_action"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "[program, args...] run with the plugin folder as working directory; receives {plugin_id, action_id, state} JSON on stdin and must print {toast, actions} JSON on stdout within 10 s."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "required": [
+            "command"
+          ],
+          "properties": {
+            "command": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "hook_response": {
+      "type": "object",
+      "properties": {
+        "toast": {
+          "type": "string"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_action"
           }
         }
       }
+    },
+    "action_get_app_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "get_app_state"
+        }
+      }
+    },
+    "action_navigate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "const": "navigate"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "all | recent | unsorted | untagged | trash | duplicates | tags | back | forward | folder:<id|name> | smart:<id|name> | <folder name>"
+        }
+      }
+    },
+    "action_set_search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "query"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_search"
+        },
+        "query": {
+          "type": "string"
+        }
+      }
+    },
+    "action_clear_filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "clear_filters"
+        }
+      }
+    },
+    "action_set_filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_filter"
+        },
+        "add_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remove_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "min_rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "image",
+              "images",
+              "photo",
+              "photos",
+              "video",
+              "videos",
+              "gif",
+              "gifs",
+              "animated",
+              "animated_image",
+              "other",
+              "file",
+              "files"
+            ]
+          }
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "color": {
+          "enum": [
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "cyan",
+            "teal",
+            "blue",
+            "purple",
+            "violet",
+            "pink",
+            "magenta",
+            "mono",
+            "monochrome",
+            "gray",
+            "grey",
+            "black",
+            "white"
+          ]
+        },
+        "orientation": {
+          "enum": [
+            "portrait",
+            "vertical",
+            "landscape",
+            "horizontal",
+            "wide",
+            "square"
+          ]
+        },
+        "favourite_only": {
+          "type": "boolean"
+        },
+        "unseen_only": {
+          "type": "boolean"
+        },
+        "include_subfolders": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action_set_sort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "key"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_sort"
+        },
+        "key": {
+          "enum": [
+            "created",
+            "newest",
+            "oldest",
+            "date",
+            "modified",
+            "recent",
+            "name",
+            "title",
+            "alpha",
+            "size",
+            "bytes",
+            "rating",
+            "stars",
+            "random",
+            "shuffle"
+          ]
+        },
+        "dir": {
+          "enum": [
+            "asc",
+            "ascending",
+            "oldest",
+            "desc",
+            "descending"
+          ]
+        }
+      }
+    },
+    "action_set_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_layout"
+        },
+        "mode": {
+          "enum": [
+            "justified",
+            "grid",
+            "uniform",
+            "masonry",
+            "list",
+            "details"
+          ]
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "show_captions": {
+          "type": "boolean"
+        },
+        "subfolders_expanded": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action_set_theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "dark"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_theme"
+        },
+        "dark": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action_set_panels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_panels"
+        },
+        "sidebar": {
+          "type": "boolean"
+        },
+        "inspector": {
+          "type": "boolean"
+        },
+        "assistant": {
+          "type": "boolean"
+        },
+        "filter_bar": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action_select": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "mode"
+      ],
+      "properties": {
+        "type": {
+          "const": "select"
+        },
+        "mode": {
+          "enum": [
+            "single",
+            "add",
+            "all",
+            "clear",
+            "none",
+            "next",
+            "prev",
+            "previous"
+          ]
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "action_viewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "action"
+      ],
+      "properties": {
+        "type": {
+          "const": "viewer"
+        },
+        "action": {
+          "enum": [
+            "open",
+            "close",
+            "fullscreen",
+            "loupe",
+            "loupe_zoom",
+            "zoom",
+            "fit",
+            "rotate",
+            "flip",
+            "slideshow",
+            "compare"
+          ]
+        },
+        "item_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "compare_item_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "action_mutate_items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "mutate_items"
+        },
+        "item_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "favourite": {
+          "type": "boolean"
+        },
+        "seen": {
+          "type": "boolean"
+        },
+        "add_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remove_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rename": {
+          "type": "string"
+        },
+        "annotation": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "add_folder": {
+          "type": "string"
+        },
+        "trash": {
+          "type": "boolean"
+        },
+        "restore": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action_auto_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "auto_tag"
+        },
+        "item_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "action_open_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "open_settings"
+        },
+        "tab": {
+          "enum": [
+            "general",
+            "appearance",
+            "theme",
+            "grid",
+            "viewer",
+            "loupe",
+            "wheel",
+            "auto_tagging",
+            "autotag",
+            "ai",
+            "tagging",
+            "plugins",
+            "plugin",
+            "mcp",
+            "sync",
+            "mobile",
+            "shortcuts",
+            "keys"
+          ]
+        }
+      }
+    },
+    "action_update_setting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "key",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "const": "update_setting"
+        },
+        "key": {
+          "enum": [
+            "dark",
+            "viewer_wheel_mode",
+            "viewer_preload_radius",
+            "viewer_loupe_zoom",
+            "viewer_loupe_square",
+            "loupe_shape",
+            "sticky_multiselect",
+            "subfolders_expanded_default",
+            "subfolders_expanded",
+            "auto_tag_general_threshold",
+            "auto_tag_threshold",
+            "auto_tag_on_import",
+            "auto_tag_model_id",
+            "auto_tag_model",
+            "llm_endpoint_url",
+            "llm_model"
+          ]
+        },
+        "value": {}
+      }
+    },
+    "action_manage_plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "action"
+      ],
+      "properties": {
+        "type": {
+          "const": "manage_plugin"
+        },
+        "action": {
+          "type": "string"
+        },
+        "plugin_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "app_action": {
+      "description": "Suzaku AppAction, internally tagged by `type` (snake_case). Unknown keys are silently ignored by Suzaku, so they are rejected here.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/action_get_app_state"
+        },
+        {
+          "$ref": "#/$defs/action_navigate"
+        },
+        {
+          "$ref": "#/$defs/action_set_search"
+        },
+        {
+          "$ref": "#/$defs/action_clear_filters"
+        },
+        {
+          "$ref": "#/$defs/action_set_filter"
+        },
+        {
+          "$ref": "#/$defs/action_set_sort"
+        },
+        {
+          "$ref": "#/$defs/action_set_layout"
+        },
+        {
+          "$ref": "#/$defs/action_set_theme"
+        },
+        {
+          "$ref": "#/$defs/action_set_panels"
+        },
+        {
+          "$ref": "#/$defs/action_select"
+        },
+        {
+          "$ref": "#/$defs/action_viewer"
+        },
+        {
+          "$ref": "#/$defs/action_mutate_items"
+        },
+        {
+          "$ref": "#/$defs/action_auto_tag"
+        },
+        {
+          "$ref": "#/$defs/action_open_settings"
+        },
+        {
+          "$ref": "#/$defs/action_update_setting"
+        },
+        {
+          "$ref": "#/$defs/action_manage_plugin"
+        }
+      ]
     }
   }
 }

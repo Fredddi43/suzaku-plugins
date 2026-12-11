@@ -1,0 +1,15 @@
+{
+  "_comment": "Edit freely. 'aliases' maps a tag you want to retire to its canonical replacement. 'remove' lists tags to strip. Use full tag names: Suzaku matches a removed tag by exact name first and falls back to the first tag that starts with the name, so short names can hit a longer tag.",
+  "aliases": {
+    "black-and-white": "monochrome",
+    "greyscale": "monochrome",
+    "wallpapers": "wallpaper",
+    "screen-shot": "screenshot",
+    "reference-photo": "reference"
+  },
+  "remove": [
+    "temp-import",
+    "to-delete-later"
+  ],
+  "mark_tag": "tags-cleaned"
+}
