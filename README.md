@@ -3,50 +3,46 @@
 Plugin catalog, manifest schema and tooling for **Suzaku Desktop**. Every plugin here is
 original code written for Suzaku's own `plugin.json` format and `AppAction` engine.
 
+No plugin needs anything installed: each action is either **declarative** (one `AppAction` or a
+multi-step `actions` list that Suzaku runs in-process) or a **sandboxed WebAssembly module**
+compiled from the Rust source that ships next to it. There are no scripts in this repo.
+
 ## Plugins
 
-| Plugin | Version | Capabilities | What it does | Needs |
+| Plugin | Version | Runs as | Capabilities | What it does |
 |---|---|---|---|---|
-| [`comfyui-prompt-tagger`](plugins/comfyui-prompt-tagger) | 1.1.0 | AutoTagger, InspectorPanel, ContextMenu | Runs the prompt extractor / auto-tagger on the selection; flags items for prompt review | — |
-| [`quick-triage-macros`](plugins/quick-triage-macros) | 1.1.0 | BatchMacro, ToolbarAction, CommandHook | Untagged triage, unseen queue (0★ first), 4★+ favorites, videos by size, portrait reference pack, unsorted inbox | python3 |
-| [`curation-sprint`](plugins/curation-sprint) | 1.0.0 | BatchMacro, ToolbarAction, ContextMenu, CommandHook | Unseen videos/images, favorite images by file size, mark selection reviewed, clear & reset workspace | python3 |
-| [`color-mood-filters`](plugins/color-mood-filters) | 1.0.0 | ToolbarAction, BatchMacro, CommandHook | High-rating portraits, landscape cinematography, GIF loop deck, recent imports, golden hour / deep blue / noir color moods | python3 |
-| [`library-stats-exporter`](plugins/library-stats-exporter) | 1.1.0 | CommandHook, ToolbarAction | Toast summary of the current view; optional Markdown or JSON report | python3 |
-| [`batch-tag-cleanup`](plugins/batch-tag-cleanup) | 1.0.0 | CommandHook, ContextMenu, InspectorPanel | Strips retired tags listed in an editable `rules.json` from the selection and marks it (remove-only) | python3 |
-| [`nord-arctic-theme`](plugins/nord-arctic-theme) | 1.1.0 | ThemeOverride | Polar slate surfaces, frost-cyan accent | — |
-| [`tokyo-night-theme`](plugins/tokyo-night-theme) | 1.0.0 | ThemeOverride | Deep indigo ink, sakura-pink accent, cyan fills | — |
-| [`catppuccin-mocha-theme`](plugins/catppuccin-mocha-theme) | 1.0.0 | ThemeOverride | Warm espresso surfaces, lavender accent, mauve fills | — |
-| [`solarized-studio-theme`](plugins/solarized-studio-theme) | 1.0.0 | ThemeOverride | Low-fatigue deep teal, amber accent, teal fills | — |
+| [`quick-triage-macros`](plugins/quick-triage-macros) | 2.0.0 | declarative | BatchMacro, ToolbarAction | Untagged triage, unseen queue (0★ first), 4★+ favorites, videos by size, portrait reference pack, unsorted inbox |
+| [`curation-sprint`](plugins/curation-sprint) | 2.0.0 | declarative | BatchMacro, ToolbarAction, ContextMenu | Unseen videos/images, favorite images by file size, mark selection reviewed, clear & reset workspace |
+| [`color-mood-filters`](plugins/color-mood-filters) | 2.0.0 | declarative | ToolbarAction, BatchMacro | High-rating portraits, landscape cinematography, GIF loop deck, recent imports, golden hour / deep blue / noir color moods |
+| [`comfyui-prompt-tagger`](plugins/comfyui-prompt-tagger) | 1.1.0 | declarative | AutoTagger, InspectorPanel, ContextMenu | Runs the prompt extractor / auto-tagger on the selection; flags items for prompt review |
+| [`library-stats-exporter`](plugins/library-stats-exporter) | 2.0.0 | wasm (105 KiB) | ToolbarAction, WasmModule | View summary, filter breakdown and selection report toasts; fixes an empty view; opens or compares the selection in the viewer |
+| [`batch-tag-cleanup`](plugins/batch-tag-cleanup) | 2.0.0 | wasm (108 KiB) | ContextMenu, InspectorPanel, WasmModule | Strips retired tags (from `rules.json`, compiled in) from the selection and marks it; previews and checks the rules; filters to cleaned items |
+| [`nord-arctic-theme`](plugins/nord-arctic-theme) | 1.1.0 | theme | ThemeOverride | Polar slate surfaces, frost-cyan accent |
+| [`tokyo-night-theme`](plugins/tokyo-night-theme) | 1.0.0 | theme | ThemeOverride | Deep indigo ink, sakura-pink accent, cyan fills |
+| [`catppuccin-mocha-theme`](plugins/catppuccin-mocha-theme) | 1.0.0 | theme | ThemeOverride | Warm espresso surfaces, lavender accent, mauve fills |
+| [`solarized-studio-theme`](plugins/solarized-studio-theme) | 1.0.0 | theme | ThemeOverride | Low-fatigue deep teal, amber accent, teal fills |
 
 The theme palettes are original color choices inspired by the moods their names suggest; they
 do not reuse the hex values of the similarly named editor themes.
 
 [`catalog.json`](catalog.json) lists every plugin with its id, name, version, path,
 capabilities, description, raw `manifest_url` and the raw URL of every file in the plugin folder.
-Suzaku does not read the catalog yet; it is there for browsing and for a future in-app installer.
+Suzaku does not read the catalog; it is there for browsing.
 
 ## Install
 
 Suzaku loads plugins from `<data_dir>/plugins/<plugin-id>/plugin.json` (the folder next to
-Suzaku's library database).
+Suzaku's library database). Every installed plugin starts **disabled** until you turn it on in
+**Settings → Plugins**.
 
-1. In Suzaku, open **Settings → Plugins → Open Plugins Folder**. This creates the folder (with an
-   `example-macro` template) and reveals it.
-2. Copy a whole plugin folder from `plugins/` into it, e.g. `plugins/curation-sprint/` →
-   `<data_dir>/plugins/curation-sprint/`. Script plugins need their `.py` files (and
-   `batch-tag-cleanup` its `rules.json`) next to `plugin.json`.
-3. Click **Reload** in Settings → Plugins.
-4. Turn the plugin on. Every installed plugin starts **disabled** until you enable it.
-
-Planned, not in Suzaku yet: **Install from URL** and **Install from File / Folder** buttons.
-
-### Script hooks and Python
-
-Plugins with the `CommandHook` badge run `python3 <script>.py` (Python 3.8+, standard library
-only) with the plugin folder as the working directory. `python3` must be on Suzaku's `PATH`.
-On Windows the interpreter is often only `python` or `py`; if so, change `"python3"` to `"py"`
-in that plugin's `plugin.json` and click Reload. Script hooks are never run when the request
-comes from MCP; declarative actions are.
+- **From this repo:** Settings → Plugins → **Install from URL**, click *Use official repo* (or
+  enter `Fredddi43/suzaku-plugins`) and install. Suzaku shallow-clones the repo with `git` and
+  copies every folder under `plugins/` that has a `plugin.json`, including `plugin.wasm`.
+  Without `git` installed, Suzaku can only fetch a single `plugin.json` from GitHub, which is not
+  enough for this repo; use the folder route instead.
+- **One plugin from a folder:** download or clone the repo, then Settings → Plugins →
+  **Install from Folder…** and pick e.g. `plugins/curation-sprint/`. Or copy the folder into
+  the plugins folder yourself (**Open Plugins Folder**) and click **Reload**.
 
 ### Themes
 
@@ -65,9 +61,10 @@ surface the plugin declares:
 | `ContextMenu` | Actions in the item right-click menu (titled `Plugin: Action` when a plugin has several) |
 | `InspectorPanel` | Buttons in the Inspector's PLUGINS section |
 | `ThemeOverride` | Badge only; the `theme_override` block is applied whenever the plugin is enabled |
-| `AutoTagger`, `BatchMacro`, `CommandHook` | Badges shown in Settings → Plugins |
+| `AutoTagger`, `BatchMacro`, `WasmModule` | Badges shown in Settings → Plugins (`WasmModule` shows as "WASM") |
 
-All actions can also be run from Settings → Plugins and the Assistant. MCP (`manage_plugin`) can run declarative actions only, never script hooks.
+All actions can also be run from Settings → Plugins, the Assistant and MCP (`manage_plugin`).
+MCP refuses only external `command` hooks, which no plugin here uses.
 
 ## Writing a plugin
 
@@ -84,41 +81,82 @@ All actions can also be run from Settings → Plugins and the Assistant. MCP (`m
     {
       "id": "best-portraits",
       "label": "Best Portraits",
-      "description": "4★+ portrait items.",
-      "action": { "type": "set_filter", "min_rating": 4, "orientation": "portrait" }
+      "description": "4★+ portraits, best first, from a clean slate.",
+      "actions": [
+        { "type": "navigate", "target": "all" },
+        { "type": "clear_filters" },
+        { "type": "set_sort", "key": "rating", "dir": "desc" },
+        { "type": "set_filter", "min_rating": 4, "orientation": "portrait" }
+      ]
     }
   ]
 }
 ```
 
 - `id`: lowercase letters, digits, `-` and `_`; make the folder name match it.
-- Each action has either `action` (one declarative `AppAction`) or `command` (a script hook).
-- Suzaku skips a manifest that does not parse, without an error message. A misspelled `AppAction`
-  key (e.g. `favorite_only`) is silently ignored. Run `tools/validate.py` before publishing.
+- Give each action exactly **one** of:
+  - `action`: one `AppAction`;
+  - `actions`: a list of `AppAction`s run in order. The first step that fails stops the macro
+    with its error; otherwise the toast shows the last non-empty step message;
+  - `wasm`: a `.wasm` module path relative to the plugin folder (add the `WasmModule` capability).
 
-### Script hook protocol
+  Suzaku checks them in that order (`actions`, then `action`, then `wasm`) and runs only the first
+  one present.
+- Suzaku skips a manifest that does not parse, without an error message, and an unknown
+  capability name breaks the whole manifest. A misspelled `AppAction` key (e.g.
+  `favorite_only`) is silently ignored. Run `tools/validate.py` before publishing.
 
-Suzaku runs `command` (`["python3", "hook.py"]`) in a background thread, writes this to stdin:
+### WebAssembly plugins
+
+Use a wasm module when an action has to look at the live state and decide what to do. Suzaku
+runs it with `phoenix-wasm`, a pure interpreter sandbox:
+
+- **No imports at all:** no files, network, clock or WASI. A module that imports anything is
+  rejected. Data a plugin needs (like `batch-tag-cleanup`'s `rules.json`) is compiled in with
+  `include_str!`; change it and rebuild.
+- 50 M fuel units per call, 32 MiB memory, 4 MiB of JSON in and out, 8 MiB module size (this
+  repo's validator holds modules under 4 MiB). Each call gets a fresh instance.
+- It runs on a background thread; the toast says "Running …" until the reply arrives.
+
+The module exports `memory`, `suzaku_alloc(len: i32) -> i32`,
+`suzaku_run(ptr: i32, len: i32) -> i64` (returns `out_ptr << 32 | out_len`) and optionally
+`suzaku_dealloc(ptr: i32, len: i32)`. Suzaku passes
 
 ```json
 { "plugin_id": "my-plugin", "action_id": "best-portraits", "state": { "...": "live state snapshot" } }
 ```
 
-and reads this from stdout:
+and expects
 
 ```json
 { "toast": "Done", "actions": [ { "type": "clear_filters" }, { "type": "set_filter", "unseen_only": true } ] }
 ```
 
-- 10-second timeout. A non-zero exit shows the stderr in the toast.
-- `actions` run in order. Each action's result message replaces the toast, so a hook that only
-  reports should return `"actions": []`. If any action in the list is invalid, the whole list is
-  dropped. `manage_plugin` actions returned by hooks are ignored.
+- `actions` run in order after the module returns, and **each action's result message replaces
+  the toast**. A plugin that only reports should return `"actions": []`.
+- If any entry in `actions` does not deserialize as an `AppAction`, the whole list is dropped
+  silently. `manage_plugin` actions returned by a module are ignored.
 - `state` keys: `library_name`, `total_items`, `matching_items`, `active_view`, `active_folder`
   (`id`, `name`, `item_count`, `path`), `search_query`, `layout_mode`, `grid_columns`,
   `sort_key`, `sort_dir`, `dark_theme`, `subfolders_expanded`, `selected_item`,
   `selected_count`, `selected_ids` (first 64 only), `viewer`, `filters`, `panels`, `plugins`.
-  It has no per-item tags, names or sizes. To act on the selection, omit `item_ids`.
+  `active_view`, `layout_mode`, `sort_key`, `sort_dir` and `filters.orientation` are Rust enum
+  names such as `AllItems` or `CreatedAt`. The snapshot has no per-item tags, names or sizes.
+  To act on the whole selection, omit `item_ids`.
+
+The two wasm plugins here are small, self-contained crates (`Cargo.toml` + `src/lib.rs`) in one
+Cargo workspace at the repo root. Copy one as a template. Build all of them with:
+
+```sh
+rustup target add wasm32-unknown-unknown     # once
+tools/build_wasm.sh                           # cargo build --release --target wasm32-unknown-unknown,
+                                              # then copies each module to plugins/<id>/plugin.wasm
+```
+
+The release profile (`opt-level = "z"`, `lto`, `codegen-units = 1`, `panic = "abort"`,
+`strip`) keeps each module around 110 KB. Use plain `wasm32-unknown-unknown`, not WASI or
+`wasm-bindgen`: both add imports the sandbox rejects. `cargo test` runs the plugins' unit tests
+on the host.
 
 ### `AppAction` reference
 
@@ -154,8 +192,14 @@ Suzaku has no filter for file size, pixel resolution or maximum rating. Plugins 
 ```sh
 pip install jsonschema           # once
 python3 tools/build_catalog.py   # regenerate catalog.json after changing a plugin
-python3 tools/validate.py        # schema, catalog sync, and smoke-test every script hook
+python3 tools/validate.py        # schemas, wasm modules, no scripts, catalog sync
+python3 tools/validate.py --phoenix ../phoenix   # also run every wasm action in Suzaku's sandbox
 ```
 
-`schema/plugin.schema.json` checks every `AppAction` shape strictly, including unknown keys.
-`schema/catalog.schema.json` describes `catalog.json`.
+`tools/validate.py` checks every manifest against `schema/plugin.schema.json` (every `AppAction`
+shape strictly, including unknown keys, for `action`, every `actions` step and every wasm reply),
+that no script files exist under `plugins/`, and that every wasm module is a regular
+`\0asm` version-1 file under 4 MiB with no imports, the ABI exports and its Rust source next to
+it. With `--phoenix <Suzaku checkout>` it also runs each wasm action through `phoenix-wasm`'s
+`run_plugin` example with several state payloads. `schema/catalog.schema.json` describes
+`catalog.json`.

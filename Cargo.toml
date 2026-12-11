@@ -1,0 +1,18 @@
+# Workspace for the WebAssembly plugins. Build every module with tools/build_wasm.sh.
+[workspace]
+resolver = "3"
+members = [
+    "plugins/batch-tag-cleanup",
+    "plugins/library-stats-exporter",
+]
+
+[workspace.package]
+edition = "2024"
+
+# Profiles only take effect here at the workspace root.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

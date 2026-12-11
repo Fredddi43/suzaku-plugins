@@ -1,40 +1,139 @@
 {
   "id": "curation-sprint",
   "name": "Curation Sprint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Friedemann Lipphardt",
-  "description": "Review-session shortcuts: unseen videos, unseen images, favorite images by file size, a one-click 'mark reviewed' for the selection, and a full workspace reset. Queue macros need python3 on PATH.",
-  "capabilities": ["BatchMacro", "ToolbarAction", "ContextMenu", "CommandHook"],
+  "description": "Review-session shortcuts: unseen videos, unseen images, favorite images by file size, a one-click 'mark reviewed' for the selection, and a full workspace reset. Pure declarative multi-step macros; nothing to install.",
+  "capabilities": [
+    "BatchMacro",
+    "ToolbarAction",
+    "ContextMenu"
+  ],
   "actions": [
     {
       "id": "unseen-videos",
       "label": "Unseen Videos",
       "description": "Every video you have not opened yet, newest first, from a clean filter set.",
-      "command": ["python3", "sprint.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "created",
+          "dir": "desc"
+        },
+        {
+          "type": "set_filter",
+          "kinds": [
+            "video"
+          ],
+          "unseen_only": true
+        }
+      ]
     },
     {
       "id": "unseen-images",
       "label": "Unseen Images",
       "description": "Every still image you have not opened yet, newest first, from a clean filter set.",
-      "command": ["python3", "sprint.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "created",
+          "dir": "desc"
+        },
+        {
+          "type": "set_filter",
+          "kinds": [
+            "image"
+          ],
+          "unseen_only": true
+        }
+      ]
     },
     {
       "id": "hires-favorites",
       "label": "Favorite Images, Largest First",
       "description": "Favorite images sorted by file size descending, a practical proxy for high resolution (Suzaku has no pixel-size filter).",
-      "command": ["python3", "sprint.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "size",
+          "dir": "desc"
+        },
+        {
+          "type": "set_filter",
+          "kinds": [
+            "image"
+          ],
+          "favourite_only": true
+        }
+      ]
     },
     {
       "id": "mark-reviewed",
       "label": "Mark Selection Reviewed",
       "description": "Marks the selected items as seen so they leave the unseen queues.",
-      "action": { "type": "mutate_items", "seen": true }
+      "action": {
+        "type": "mutate_items",
+        "seen": true
+      }
     },
     {
       "id": "reset-workspace",
       "label": "Clear & Reset Workspace",
       "description": "Back to All Items: clears filters, search and selection, sorts newest first, restores the justified layout with captions, and reopens the sidebar, Inspector and filter bar.",
-      "command": ["python3", "sprint.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "select",
+          "mode": "clear"
+        },
+        {
+          "type": "set_search",
+          "query": ""
+        },
+        {
+          "type": "set_sort",
+          "key": "created",
+          "dir": "desc"
+        },
+        {
+          "type": "set_layout",
+          "mode": "justified",
+          "show_captions": true
+        },
+        {
+          "type": "set_panels",
+          "sidebar": true,
+          "inspector": true,
+          "filter_bar": true
+        }
+      ]
     }
   ]
 }

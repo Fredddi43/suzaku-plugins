@@ -17,9 +17,8 @@ def main():
         files = sorted(
             p.relative_to(folder).as_posix()
             for p in folder.rglob("*")
-            if p.is_file() and "__pycache__" not in p.parts
+            if p.is_file()
         )
-        requires = sorted({a["command"][0] for a in m.get("actions", []) if a.get("command")})
         entries.append({
             "id": m["id"],
             "name": m["name"],
@@ -30,7 +29,7 @@ def main():
             "description": m["description"],
             "manifest_url": f"{RAW}/{rel}/plugin.json",
             "files": [{"path": f, "url": f"{RAW}/{rel}/{f}"} for f in files],
-            "requires": requires,
+            "requires": [],  # declarative and sandboxed wasm plugins need nothing installed
         })
     catalog = {
         "$schema": "./schema/catalog.schema.json",

@@ -1,28 +1,44 @@
 {
+  "$schema": "../../schema/plugin.schema.json",
   "id": "library-stats-exporter",
-  "name": "Library Stats Exporter",
-  "version": "1.1.0",
+  "name": "Library Stats",
+  "version": "2.0.0",
   "author": "Friedemann Lipphardt",
-  "description": "Summarizes the current view (matching vs. total items, selection, active filters, sort, layout) as a toast, and can save the summary as a Markdown or JSON report. Read-only; needs python3 on PATH.",
-  "capabilities": ["CommandHook", "ToolbarAction"],
+  "description": "Reads the live view snapshot inside a sandboxed WebAssembly module: a one-line view summary, a filter breakdown, a selection report, a fix for empty views, and a jump into the viewer for the selection. Read-only reports change nothing. Rust source in src/lib.rs.",
+  "capabilities": [
+    "ToolbarAction",
+    "WasmModule"
+  ],
   "actions": [
     {
       "id": "summarize-view",
       "label": "Summarize Current View",
-      "description": "Shows matching/total items, selection count and active filters as a toast.",
-      "command": ["python3", "export.py"]
+      "description": "Toast with matching vs. total items (and share), folder, search, selection, active filters, sort and layout. Changes nothing.",
+      "wasm": "plugin.wasm"
     },
     {
-      "id": "export-markdown",
-      "label": "Export View Report (Markdown)",
-      "description": "Writes suzaku-view-<timestamp>.md to $SUZAKU_REPORT_DIR or <temp>/suzaku-reports and shows the path.",
-      "command": ["python3", "export.py"]
+      "id": "filter-report",
+      "label": "Filter Report",
+      "description": "Lists every active filter, view mode and search one by one, with how much of the library survives them. Changes nothing.",
+      "wasm": "plugin.wasm"
     },
     {
-      "id": "export-json",
-      "label": "Export View Report (JSON)",
-      "description": "Writes the summary plus the full state snapshot as suzaku-view-<timestamp>.json to $SUZAKU_REPORT_DIR or <temp>/suzaku-reports.",
-      "command": ["python3", "export.py"]
+      "id": "selection-report",
+      "label": "Selection Report",
+      "description": "Selected count, focused item, the id span of the selection, and viewer state. Changes nothing.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "widen-empty-view",
+      "label": "Fix Empty View",
+      "description": "Only when the view shows 0 items: clears the search and filters and returns to All Items. Otherwise it only reports the count.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "open-selection",
+      "label": "Open Selection in Viewer",
+      "description": "Opens the focused item (or the first selected one) in the viewer; compares the first two when exactly two are selected.",
+      "wasm": "plugin.wasm"
     }
   ]
 }

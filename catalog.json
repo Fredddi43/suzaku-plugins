@@ -6,33 +6,39 @@
     {
       "id": "batch-tag-cleanup",
       "name": "Batch Tag Cleanup",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "Friedemann Lipphardt",
       "path": "plugins/batch-tag-cleanup",
       "capabilities": [
-        "CommandHook",
         "ContextMenu",
-        "InspectorPanel"
+        "InspectorPanel",
+        "WasmModule"
       ],
-      "description": "Strips retired tags (listed in an editable rules.json) from the selection and marks cleaned items. Remove-only: it cannot see per-item tags, so it never adds replacement tags. Preview first; never trashes, renames or rates. Needs python3 on PATH.",
+      "description": "Strips retired tags from the selection and marks cleaned items, from a rule set compiled into a sandboxed WebAssembly module (edit rules.json and rebuild to change it). Normalizes and checks the rules first; remove-only, never trashes, renames or rates. Rust source in src/lib.rs.",
       "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/plugin.json",
       "files": [
         {
-          "path": "cleanup.py",
-          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/cleanup.py"
+          "path": "Cargo.toml",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/Cargo.toml"
         },
         {
           "path": "plugin.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/plugin.json"
         },
         {
+          "path": "plugin.wasm",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/plugin.wasm"
+        },
+        {
           "path": "rules.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/rules.json"
+        },
+        {
+          "path": "src/lib.rs",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-tag-cleanup/src/lib.rs"
         }
       ],
-      "requires": [
-        "python3"
-      ]
+      "requires": []
     },
     {
       "id": "catppuccin-mocha-theme",
@@ -56,29 +62,22 @@
     {
       "id": "color-mood-filters",
       "name": "Color & Mood Filters",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "Friedemann Lipphardt",
       "path": "plugins/color-mood-filters",
       "capabilities": [
         "ToolbarAction",
-        "BatchMacro",
-        "CommandHook"
+        "BatchMacro"
       ],
-      "description": "Visual mood shortcuts: high-rating portraits, landscape cinematography, a GIF loop deck, recent imports, and dominant-color moods (golden hour, deep blue, noir). Mood macros need python3 on PATH.",
+      "description": "Visual mood shortcuts: high-rating portraits, landscape cinematography, a GIF loop deck, recent imports, and dominant-color moods (golden hour, deep blue, noir). Pure declarative multi-step macros; nothing to install.",
       "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/color-mood-filters/plugin.json",
       "files": [
-        {
-          "path": "moods.py",
-          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/color-mood-filters/moods.py"
-        },
         {
           "path": "plugin.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/color-mood-filters/plugin.json"
         }
       ],
-      "requires": [
-        "python3"
-      ]
+      "requires": []
     },
     {
       "id": "comfyui-prompt-tagger",
@@ -104,56 +103,55 @@
     {
       "id": "curation-sprint",
       "name": "Curation Sprint",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "Friedemann Lipphardt",
       "path": "plugins/curation-sprint",
       "capabilities": [
         "BatchMacro",
         "ToolbarAction",
-        "ContextMenu",
-        "CommandHook"
+        "ContextMenu"
       ],
-      "description": "Review-session shortcuts: unseen videos, unseen images, favorite images by file size, a one-click 'mark reviewed' for the selection, and a full workspace reset. Queue macros need python3 on PATH.",
+      "description": "Review-session shortcuts: unseen videos, unseen images, favorite images by file size, a one-click 'mark reviewed' for the selection, and a full workspace reset. Pure declarative multi-step macros; nothing to install.",
       "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/curation-sprint/plugin.json",
       "files": [
         {
           "path": "plugin.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/curation-sprint/plugin.json"
-        },
-        {
-          "path": "sprint.py",
-          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/curation-sprint/sprint.py"
         }
       ],
-      "requires": [
-        "python3"
-      ]
+      "requires": []
     },
     {
       "id": "library-stats-exporter",
-      "name": "Library Stats Exporter",
-      "version": "1.1.0",
+      "name": "Library Stats",
+      "version": "2.0.0",
       "author": "Friedemann Lipphardt",
       "path": "plugins/library-stats-exporter",
       "capabilities": [
-        "CommandHook",
-        "ToolbarAction"
+        "ToolbarAction",
+        "WasmModule"
       ],
-      "description": "Summarizes the current view (matching vs. total items, selection, active filters, sort, layout) as a toast, and can save the summary as a Markdown or JSON report. Read-only; needs python3 on PATH.",
+      "description": "Reads the live view snapshot inside a sandboxed WebAssembly module: a one-line view summary, a filter breakdown, a selection report, a fix for empty views, and a jump into the viewer for the selection. Read-only reports change nothing. Rust source in src/lib.rs.",
       "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/library-stats-exporter/plugin.json",
       "files": [
         {
-          "path": "export.py",
-          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/library-stats-exporter/export.py"
+          "path": "Cargo.toml",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/library-stats-exporter/Cargo.toml"
         },
         {
           "path": "plugin.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/library-stats-exporter/plugin.json"
+        },
+        {
+          "path": "plugin.wasm",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/library-stats-exporter/plugin.wasm"
+        },
+        {
+          "path": "src/lib.rs",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/library-stats-exporter/src/lib.rs"
         }
       ],
-      "requires": [
-        "python3"
-      ]
+      "requires": []
     },
     {
       "id": "nord-arctic-theme",
@@ -177,29 +175,22 @@
     {
       "id": "quick-triage-macros",
       "name": "Quick Triage Macros",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "author": "Friedemann Lipphardt",
       "path": "plugins/quick-triage-macros",
       "capabilities": [
         "BatchMacro",
-        "ToolbarAction",
-        "CommandHook"
+        "ToolbarAction"
       ],
-      "description": "Toolbar shortcuts for daily triage: untagged items, an unseen queue sorted lowest-rated first, 4★+ favorites, videos by size, a portrait reference pack, and the unsorted inbox. Multi-step macros need python3 on PATH.",
+      "description": "Toolbar shortcuts for daily triage: untagged items, an unseen queue sorted lowest-rated first, 4★+ favorites, videos by size, a portrait reference pack, and the unsorted inbox. Pure declarative multi-step macros; nothing to install.",
       "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/quick-triage-macros/plugin.json",
       "files": [
-        {
-          "path": "macros.py",
-          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/quick-triage-macros/macros.py"
-        },
         {
           "path": "plugin.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/quick-triage-macros/plugin.json"
         }
       ],
-      "requires": [
-        "python3"
-      ]
+      "requires": []
     },
     {
       "id": "solarized-studio-theme",

@@ -1,52 +1,151 @@
 {
   "id": "color-mood-filters",
   "name": "Color & Mood Filters",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Friedemann Lipphardt",
-  "description": "Visual mood shortcuts: high-rating portraits, landscape cinematography, a GIF loop deck, recent imports, and dominant-color moods (golden hour, deep blue, noir). Mood macros need python3 on PATH.",
-  "capabilities": ["ToolbarAction", "BatchMacro", "CommandHook"],
+  "description": "Visual mood shortcuts: high-rating portraits, landscape cinematography, a GIF loop deck, recent imports, and dominant-color moods (golden hour, deep blue, noir). Pure declarative multi-step macros; nothing to install.",
+  "capabilities": [
+    "ToolbarAction",
+    "BatchMacro"
+  ],
   "actions": [
     {
       "id": "high-rating-portraits",
       "label": "High-Rating Portraits",
       "description": "Portrait-orientation items rated 4★ or higher, best first.",
-      "command": ["python3", "moods.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "rating",
+          "dir": "desc"
+        },
+        {
+          "type": "set_filter",
+          "orientation": "portrait",
+          "min_rating": 4
+        }
+      ]
     },
     {
       "id": "landscape-cinematography",
       "label": "Landscape Cinematography",
       "description": "Landscape images and videos rated 3★ or higher in the justified layout.",
-      "command": ["python3", "moods.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_layout",
+          "mode": "justified"
+        },
+        {
+          "type": "set_filter",
+          "kinds": [
+            "image",
+            "video"
+          ],
+          "orientation": "landscape",
+          "min_rating": 3
+        }
+      ]
     },
     {
       "id": "gif-loop-deck",
       "label": "GIF Loop Deck",
       "description": "Animated images only, shown in an even grid.",
-      "command": ["python3", "moods.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_layout",
+          "mode": "grid"
+        },
+        {
+          "type": "set_filter",
+          "kinds": [
+            "animated_image"
+          ]
+        }
+      ]
     },
     {
       "id": "recent-imports",
       "label": "Recent Imports",
       "description": "All items, most recently modified first.",
-      "action": { "type": "navigate", "target": "recent" }
+      "action": {
+        "type": "navigate",
+        "target": "recent"
+      }
     },
     {
       "id": "golden-hour",
       "label": "Mood: Golden Hour",
       "description": "Items whose dominant color is warm orange.",
-      "command": ["python3", "moods.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_filter",
+          "color": "orange"
+        }
+      ]
     },
     {
       "id": "deep-blue",
       "label": "Mood: Deep Blue",
       "description": "Items whose dominant color is blue.",
-      "command": ["python3", "moods.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_filter",
+          "color": "blue"
+        }
+      ]
     },
     {
       "id": "noir-mono",
       "label": "Mood: Noir",
       "description": "Monochrome and near-grayscale items.",
-      "command": ["python3", "moods.py"]
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_filter",
+          "color": "mono"
+        }
+      ]
     }
   ]
 }
