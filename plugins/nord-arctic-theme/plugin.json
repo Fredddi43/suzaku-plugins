@@ -1,0 +1,17 @@
+{
+  "id": "nord-arctic-theme",
+  "name": "Nord Arctic Studio Theme",
+  "version": "1.0.0",
+  "author": "Suzaku",
+  "description": "Example theme-override plugin with crisp polar slate surfaces and frost cyan selection accents.",
+  "capabilities": ["ThemeOverride"],
+  "theme_override": {
+    "accent": "#88C0D0",
+    "accent_fill": "#5E81AC",
+    "bg": "#181C24",
+    "surface": "#232936",
+    "sidebar": "#1D222D",
+    "card": "#2A3140"
+  },
+  "actions": []
+}

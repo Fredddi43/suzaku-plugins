@@ -1,0 +1,26 @@
+{
+  "id": "quick-triage-macros",
+  "name": "Quick Triage Macros",
+  "version": "1.0.0",
+  "author": "Suzaku",
+  "description": "Toolbar macros for jumping straight to untagged triage or 4-star+ favorites.",
+  "capabilities": ["BatchMacro", "ToolbarAction"],
+  "actions": [
+    {
+      "id": "triage-untagged",
+      "label": "Open Untagged Triage",
+      "description": "Jump straight to all untagged items in the library.",
+      "action": { "action": "navigate", "target": "untagged" }
+    },
+    {
+      "id": "top-favorites",
+      "label": "Show 4★+ Favorites",
+      "description": "Filter for 4-star and higher favorites across the library.",
+      "action": {
+        "action": "set_filter",
+        "min_rating": 4,
+        "favourite_only": true
+      }
+    }
+  ]
+}

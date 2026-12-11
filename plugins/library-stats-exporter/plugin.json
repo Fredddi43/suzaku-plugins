@@ -1,0 +1,16 @@
+{
+  "id": "library-stats-exporter",
+  "name": "Library View Summary Hook",
+  "version": "1.0.0",
+  "author": "Suzaku",
+  "description": "Example external script hook summarizing the current Suzaku selection and library view.",
+  "capabilities": ["CommandHook", "ToolbarAction"],
+  "actions": [
+    {
+      "id": "summarize-view",
+      "label": "Summarize Current View",
+      "description": "Reports active view, total items, and selection count via a Python stdin/stdout hook.",
+      "command": ["python3", "export.py"]
+    }
+  ]
+}

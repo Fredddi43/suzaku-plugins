@@ -1,0 +1,16 @@
+{
+  "id": "comfyui-prompt-tagger",
+  "name": "ComfyUI & SD Prompt Tagger",
+  "version": "1.0.0",
+  "author": "Suzaku",
+  "description": "Extracts ComfyUI workflow and Automatic1111 prompt tags from PNG/WebP metadata into staged AI suggestions.",
+  "capabilities": ["AutoTagger", "InspectorPanel", "ContextMenu"],
+  "actions": [
+    {
+      "id": "run-selected",
+      "label": "Auto-Tag Selected Items",
+      "description": "Extract prompt tags from the currently selected items.",
+      "action": { "action": "run_auto_tag", "item_ids": [] }
+    }
+  ]
+}
