@@ -32,7 +32,7 @@
     {
       "id": "show-cleaned",
       "label": "Show Cleaned Items",
-      "description": "All Items filtered to the mark tag, newest first.",
+      "description": "All Items filtered to the mark tag, most recently modified first. Until some item carries the mark tag, Suzaku has no such tag to filter by and shows All Items unfiltered.",
       "wasm": "plugin.wasm"
     }
   ]

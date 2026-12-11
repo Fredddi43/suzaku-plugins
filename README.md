@@ -197,9 +197,10 @@ python3 tools/validate.py --phoenix ../phoenix   # also run every wasm action in
 ```
 
 `tools/validate.py` checks every manifest against `schema/plugin.schema.json` (every `AppAction`
-shape strictly, including unknown keys, for `action`, every `actions` step and every wasm reply),
+shape strictly, including unknown keys, for `action` and every `actions` step),
 that no script files exist under `plugins/`, and that every wasm module is a regular
 `\0asm` version-1 file under 4 MiB with no imports, the ABI exports and its Rust source next to
 it. With `--phoenix <Suzaku checkout>` it also runs each wasm action through `phoenix-wasm`'s
-`run_plugin` example with several state payloads. `schema/catalog.schema.json` describes
+`run_plugin` example with several state payloads and checks every reply against the same
+`AppAction` schema. `schema/catalog.schema.json` describes
 `catalog.json`.
