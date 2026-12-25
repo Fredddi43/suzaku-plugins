@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "id": "funscript",
+  "name": "Funscript Player & Devices",
+  "version": "1.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Plays .funscript files with videos in the viewer (heatmap, live graph, sync offset), lets you load a script from anywhere to fix a mismatch, and drives The Handy or Intiface devices in sync.",
+  "capabilities": [
+    "InspectorPanel",
+    "DeviceControl",
+    "RunnerPanel"
+  ],
+  "actions": []
+}

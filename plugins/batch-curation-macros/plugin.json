@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "id": "batch-curation-macros",
+  "name": "Batch Curation Macros",
+  "version": "1.1.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Adds one-click curation workflows: jump to untagged triage or filter 4★+ favorites across the library.",
+  "capabilities": [
+    "BatchMacro",
+    "ToolbarAction"
+  ],
+  "actions": [
+    {
+      "id": "triage-untagged",
+      "label": "Open Untagged Triage",
+      "description": "Jump straight to all untagged items in the library.",
+      "action": {
+        "type": "navigate",
+        "target": "untagged"
+      }
+    },
+    {
+      "id": "top-favorites",
+      "label": "Show 4★+ Favorites",
+      "description": "Filter for 4-star and higher favorites across the library.",
+      "action": {
+        "type": "set_filter",
+        "min_rating": 4,
+        "favourite_only": true
+      }
+    }
+  ]
+}

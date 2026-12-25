@@ -45,7 +45,9 @@
           "ContextMenu",
           "AutoTagger",
           "BatchMacro",
-          "WasmModule"
+          "WasmModule",
+          "DeviceControl",
+          "RunnerPanel"
         ]
       }
     },
@@ -676,6 +678,32 @@
         }
       }
     },
+    "action_extract_prompt_tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "extract_prompt_tags"
+        },
+        "item_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "action_open_settings": {
       "type": "object",
       "additionalProperties": false,
@@ -814,6 +842,9 @@
         },
         {
           "$ref": "#/$defs/action_auto_tag"
+        },
+        {
+          "$ref": "#/$defs/action_extract_prompt_tags"
         },
         {
           "$ref": "#/$defs/action_open_settings"

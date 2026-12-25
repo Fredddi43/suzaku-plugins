@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "id": "comfyui-prompt-extractor",
+  "name": "ComfyUI & A1111 Prompt Extractor",
+  "version": "1.2.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Preview words from positive ComfyUI and Automatic1111 prompts in PNG, JPEG or WebP files. Only selected tags are saved.",
+  "capabilities": [
+    "InspectorPanel",
+    "AutoTagger",
+    "RunnerPanel"
+  ],
+  "actions": [
+    {
+      "id": "extract-selected",
+      "label": "Review prompt tags…",
+      "description": "Suggest words from the positive generation prompt. Review them before saving.",
+      "action": {
+        "type": "extract_prompt_tags"
+      }
+    }
+  ]
+}

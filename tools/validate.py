@@ -10,9 +10,9 @@ Needs `pip install jsonschema` (4.x). Checks:
      with its Rust source (Cargo.toml + src/lib.rs); `WasmModule` declared iff a wasm action exists
   4. catalog.json against schema/catalog.schema.json and in sync with the manifests
 
-With `--phoenix <checkout>` it also runs every wasm action in Suzaku's real sandbox
-(`phoenix-wasm`'s run_plugin example) with several payloads and validates each reply against
-the hook_response schema.
+With `--suzaku <checkout>` (alias `--phoenix`) it also runs every wasm action in Suzaku's real
+sandbox (`phoenix-wasm`'s run_plugin example) with several payloads and validates each reply
+against the hook_response schema.
 """
 import argparse
 import json
@@ -24,6 +24,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
+RAW = "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main"
 MAX_WASM_BYTES = 4 * 1024 * 1024
 SCRIPT_SUFFIXES = {".py", ".pyc", ".sh", ".js", ".ts", ".rb", ".pl", ".ps1", ".bat", ".cmd"}
 REQUIRED_EXPORTS = {"memory", "suzaku_alloc", "suzaku_run"}
@@ -123,9 +124,17 @@ def run_in_sandbox(phoenix, wasm, payload):
     return outs[0]
 
 
+def is_safe_rel_path(rel):
+    if not rel or rel.startswith("/") or "\\" in rel:
+        return False
+    parts = Path(rel).parts
+    return bool(parts) and all(part not in ("", ".", "..") for part in parts)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phoenix", type=Path, help="Suzaku (phoenix) checkout: also run every wasm action in its sandbox")
+    ap.add_argument("--suzaku", "--phoenix", dest="suzaku", type=Path,
+                    help="Suzaku checkout: also run every wasm action in its sandbox")
     args = ap.parse_args()
 
     errors, checks = [], 0
@@ -136,6 +145,12 @@ def main():
     pv, cv = Draft202012Validator(plugin_schema), Draft202012Validator(catalog_schema)
     hook_v = Draft202012Validator({**plugin_schema, "$ref": "#/$defs/hook_response", "required": [],
                                    "properties": {}, "additionalProperties": True})
+
+    symlinks = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "plugins").rglob("*")
+                      if p.is_symlink())
+    checks += 1
+    for s in symlinks:
+        errors.append(f"{s}: symlinks are not allowed under plugins/")
 
     scripts = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "plugins").rglob("*")
                      if p.is_file() and p.suffix.lower() in SCRIPT_SUFFIXES)
@@ -168,7 +183,7 @@ def main():
         if has_wasm != ("WasmModule" in m.get("capabilities", [])):
             errors.append(f"{m.get('id')}: declare WasmModule exactly when an action uses wasm")
 
-    if args.phoenix:
+    if args.suzaku:
         payloads = [
             ("full", {"state": SAMPLE_STATE}),
             ("empty-view", {"state": {**SAMPLE_STATE, "matching_items": 0}}),
@@ -181,7 +196,7 @@ def main():
                 checks += 1
                 tag = f"{pid}#{aid} [{label}]"
                 try:
-                    out = run_in_sandbox(args.phoenix, wasm, json.dumps({"plugin_id": pid, "action_id": aid, **extra}))
+                    out = run_in_sandbox(args.suzaku, wasm, json.dumps({"plugin_id": pid, "action_id": aid, **extra}))
                 except (RuntimeError, ValueError, subprocess.TimeoutExpired) as err:
                     errors.append(f"{tag}: {err}")
                     continue
@@ -196,7 +211,7 @@ def main():
         for pid, _, wasm in {(p, None, w) for p, _, w in wasm_actions}:
             checks += 1
             try:
-                out = run_in_sandbox(args.phoenix, wasm, "")
+                out = run_in_sandbox(args.suzaku, wasm, "")
                 print(f"  {pid} [empty input]: {out.get('toast', '')[:100]}")
             except (RuntimeError, ValueError) as err:
                 errors.append(f"{pid} [empty input]: {err}")
@@ -205,16 +220,48 @@ def main():
     checks += 1
     for e in cv.iter_errors(catalog):
         errors.append(f"catalog.json: {e.json_path}: {e.message[:200]}")
-    listed = {p["id"]: p for p in catalog.get("plugins", [])}
+    catalog_plugins = catalog.get("plugins", [])
+    catalog_ids = [p.get("id") for p in catalog_plugins if isinstance(p, dict)]
+    if len(catalog_ids) != len(set(catalog_ids)):
+        errors.append("catalog.json: duplicate plugin ids")
+    if all(isinstance(i, str) for i in catalog_ids) and catalog_ids != sorted(catalog_ids):
+        errors.append("catalog.json: plugins must be sorted by id (run tools/build_catalog.py)")
+    listed = {p["id"]: p for p in catalog_plugins if isinstance(p, dict) and isinstance(p.get("id"), str)}
     if set(listed) != set(manifests):
         errors.append(f"catalog.json out of sync: {sorted(set(listed) ^ set(manifests))}")
     for pid, (folder, m) in manifests.items():
         entry = listed.get(pid)
         if not entry:
             continue
+        expected_rel = f"plugins/{pid}"
+        if entry.get("path") != expected_rel or not is_safe_rel_path(entry.get("path", "")):
+            errors.append(f"catalog.json: {pid}.path must be {expected_rel!r}")
+        expected_manifest_url = f"{RAW}/{expected_rel}/plugin.json"
+        if entry.get("manifest_url") != expected_manifest_url:
+            errors.append(f"catalog.json: {pid}.manifest_url must be {expected_manifest_url!r}")
         for key in ("name", "version", "author", "description", "capabilities"):
             if entry.get(key) != m.get(key, []):
                 errors.append(f"catalog.json: {pid}.{key} differs from plugin.json (run tools/build_catalog.py)")
+        folder_resolved = folder.resolve()
+        for fobj in entry.get("files", []):
+            checks += 1
+            fpath = fobj.get("path", "")
+            furl = fobj.get("url", "")
+            if not is_safe_rel_path(fpath):
+                errors.append(f"catalog.json: {pid} has unsafe file path {fpath!r}")
+                continue
+            disk_path = folder / fpath
+            if disk_path.is_symlink() or not disk_path.is_file():
+                errors.append(f"catalog.json: {pid} file {fpath!r} does not exist as a regular file on disk")
+                continue
+            try:
+                disk_path.resolve().relative_to(folder_resolved)
+            except ValueError:
+                errors.append(f"catalog.json: {pid} file {fpath!r} escapes plugin directory")
+                continue
+            expected_url = f"{RAW}/{expected_rel}/{fpath}"
+            if furl != expected_url:
+                errors.append(f"catalog.json: {pid} file {fpath!r} url must be {expected_url!r}")
         on_disk = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
         if sorted(f["path"] for f in entry.get("files", [])) != on_disk:
             errors.append(f"catalog.json: {pid} file list differs from the folder (run tools/build_catalog.py)")

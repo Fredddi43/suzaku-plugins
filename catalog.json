@@ -4,6 +4,30 @@
   "repository": "https://github.com/Fredddi43/suzaku-plugins",
   "plugins": [
     {
+      "id": "batch-curation-macros",
+      "name": "Batch Curation Macros",
+      "version": "1.1.0",
+      "author": "Friedemann Lipphardt",
+      "path": "plugins/batch-curation-macros",
+      "capabilities": [
+        "BatchMacro",
+        "ToolbarAction"
+      ],
+      "description": "Adds one-click curation workflows: jump to untagged triage or filter 4★+ favorites across the library.",
+      "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-curation-macros/plugin.json",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-curation-macros/README.md"
+        },
+        {
+          "path": "plugin.json",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/batch-curation-macros/plugin.json"
+        }
+      ],
+      "requires": []
+    },
+    {
       "id": "batch-tag-cleanup",
       "name": "Batch Tag Cleanup",
       "version": "2.0.0",
@@ -80,6 +104,31 @@
       "requires": []
     },
     {
+      "id": "comfyui-prompt-extractor",
+      "name": "ComfyUI & A1111 Prompt Extractor",
+      "version": "1.2.0",
+      "author": "Friedemann Lipphardt",
+      "path": "plugins/comfyui-prompt-extractor",
+      "capabilities": [
+        "InspectorPanel",
+        "AutoTagger",
+        "RunnerPanel"
+      ],
+      "description": "Preview words from positive ComfyUI and Automatic1111 prompts in PNG, JPEG or WebP files. Only selected tags are saved.",
+      "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/comfyui-prompt-extractor/plugin.json",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/comfyui-prompt-extractor/README.md"
+        },
+        {
+          "path": "plugin.json",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/comfyui-prompt-extractor/plugin.json"
+        }
+      ],
+      "requires": []
+    },
+    {
       "id": "comfyui-prompt-tagger",
       "name": "ComfyUI & SD Prompt Tagger",
       "version": "1.1.0",
@@ -117,6 +166,31 @@
         {
           "path": "plugin.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/curation-sprint/plugin.json"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "funscript",
+      "name": "Funscript Player & Devices",
+      "version": "1.0.0",
+      "author": "Friedemann Lipphardt",
+      "path": "plugins/funscript",
+      "capabilities": [
+        "InspectorPanel",
+        "DeviceControl",
+        "RunnerPanel"
+      ],
+      "description": "Plays .funscript files with videos in the viewer (heatmap, live graph, sync offset), lets you load a script from anywhere to fix a mismatch, and drives The Handy or Intiface devices in sync.",
+      "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/funscript/plugin.json",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/funscript/README.md"
+        },
+        {
+          "path": "plugin.json",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/funscript/plugin.json"
         }
       ],
       "requires": []
@@ -226,6 +300,31 @@
         {
           "path": "plugin.json",
           "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/tokyo-night-theme/plugin.json"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "wd3-auto-tagger",
+      "name": "Suzaku Autotagger",
+      "version": "2.0.0",
+      "author": "Friedemann Lipphardt",
+      "path": "plugins/wd3-auto-tagger",
+      "capabilities": [
+        "AutoTagger",
+        "BatchMacro",
+        "RunnerPanel"
+      ],
+      "description": "Tags the library with the local WD v3, SigLIP2 and PixAI models: run passes over images and videos, edit thresholds, label policy and folder rules, download the models, roll a run back. Open it from the Plugins button.",
+      "manifest_url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/wd3-auto-tagger/plugin.json",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/wd3-auto-tagger/README.md"
+        },
+        {
+          "path": "plugin.json",
+          "url": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/plugins/wd3-auto-tagger/plugin.json"
         }
       ],
       "requires": []

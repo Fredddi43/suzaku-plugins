@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate-catalog:
+    name: Validate manifests & catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependencies
+        run: python3 -m pip install --disable-pip-version-check --no-cache-dir "jsonschema>=4.20,<5"
+
+      - name: Validate manifests, WASM modules, and catalog
+        run: python3 tools/validate.py
+
+      - name: Verify catalog.json is up to date
+        run: |
+          python3 tools/build_catalog.py
+          git diff --exit-code catalog.json
+
+  rust-and-wasm:
+    name: Rust tests & WASM build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Check workspace
+        run: cargo check --locked --workspace
+
+      - name: Run workspace unit tests
+        run: cargo test --locked --workspace
+
+      - name: Build WASM plugins and validate output
+        run: |
+          python3 -m pip install --disable-pip-version-check --no-cache-dir "jsonschema>=4.20,<5"
+          sh tools/build_wasm.sh
+          python3 tools/validate.py

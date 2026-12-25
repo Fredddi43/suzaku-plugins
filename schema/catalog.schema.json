@@ -66,7 +66,9 @@
                 "ContextMenu",
                 "AutoTagger",
                 "BatchMacro",
-                "WasmModule"
+                "WasmModule",
+                "DeviceControl",
+                "RunnerPanel"
               ]
             }
           },
