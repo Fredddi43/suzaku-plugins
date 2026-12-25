@@ -1,0 +1,17 @@
+{
+  "id": "catppuccin-mocha-theme",
+  "name": "Catppuccin Mocha Theme",
+  "version": "1.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Original warm espresso palette with lavender accents and mauve fills, inspired by pastel-on-dark coffeehouse themes. Applies to the dark appearance (accent colors apply in both). Enable one theme plugin at a time.",
+  "capabilities": ["ThemeOverride"],
+  "theme_override": {
+    "accent": "#C3A6F0",
+    "accent_fill": "#7F57C2",
+    "bg": "#1C1715",
+    "surface": "#261F1C",
+    "sidebar": "#211A18",
+    "card": "#2E2622"
+  },
+  "actions": []
+}

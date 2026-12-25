@@ -1,0 +1,9 @@
+{
+  "_comment": "Compiled into plugin.wasm: after editing, run tools/build_wasm.sh and reload plugins in Suzaku. 'remove' lists retired tags to strip from the selected items; 'mark_tag' is added to every item apply-rules touches (set it to \"\" to skip). Use full tag names: Suzaku removes a tag by exact name first and otherwise the first tag starting with the name. Names shorter than 4 characters, duplicates and prefixes of the mark tag are ignored.",
+  "remove": [
+    "temp-import",
+    "to-delete-later",
+    "needs-retag"
+  ],
+  "mark_tag": "tags-cleaned"
+}

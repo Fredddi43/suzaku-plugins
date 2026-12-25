@@ -1,0 +1,22 @@
+{
+  "id": "comfyui-prompt-tagger",
+  "name": "ComfyUI & SD Prompt Tagger",
+  "version": "1.1.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Runs Suzaku's prompt-metadata extractor and auto-tagger on the selection (ComfyUI workflows and Stable Diffusion parameters embedded in PNG/WebP), and lets you flag items whose prompts need a manual look.",
+  "capabilities": ["AutoTagger", "InspectorPanel", "ContextMenu"],
+  "actions": [
+    {
+      "id": "run-selected",
+      "label": "Extract Prompt Tags",
+      "description": "Runs the auto-tagger / prompt extractor on the current selection.",
+      "action": { "type": "auto_tag" }
+    },
+    {
+      "id": "flag-prompt-review",
+      "label": "Flag for Prompt Review",
+      "description": "Adds the `prompt-review` tag to the selection so you can revisit prompts later.",
+      "action": { "type": "mutate_items", "add_tags": ["prompt-review"] }
+    }
+  ]
+}

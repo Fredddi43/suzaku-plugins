@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "id": "wd3-auto-tagger",
+  "name": "Suzaku Autotagger",
+  "version": "2.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Tags the library with the local WD v3, SigLIP2 and PixAI models: run passes over images and videos, edit thresholds, label policy and folder rules, download the models, roll a run back. Open it from the Plugins button.",
+  "capabilities": [
+    "AutoTagger",
+    "BatchMacro",
+    "RunnerPanel"
+  ],
+  "actions": [
+    {
+      "id": "tag-selected",
+      "label": "Auto-Tag Selected Items",
+      "description": "Review predictions for the selected images with the local WD3 model.",
+      "action": {
+        "type": "auto_tag"
+      }
+    }
+  ]
+}

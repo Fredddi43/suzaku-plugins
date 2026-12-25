@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "id": "batch-tag-cleanup",
+  "name": "Batch Tag Cleanup",
+  "version": "2.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Strips retired tags from the selection and marks cleaned items, from a rule set compiled into a sandboxed WebAssembly module (edit rules.json and rebuild to change it). Normalizes and checks the rules first; remove-only, never trashes, renames or rates. Rust source in src/lib.rs.",
+  "capabilities": [
+    "ContextMenu",
+    "InspectorPanel",
+    "WasmModule"
+  ],
+  "actions": [
+    {
+      "id": "preview-rules",
+      "label": "Preview Tag Cleanup",
+      "description": "Shows which tags apply-rules would remove from the selection and which rules were dropped as unsafe or duplicate. Changes nothing.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "apply-rules",
+      "label": "Apply Tag Cleanup Rules",
+      "description": "Removes the retired tags from every selected item and adds the mark tag (default `tags-cleaned`).",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "mark-cleaned",
+      "label": "Mark Tags Cleaned",
+      "description": "Only adds the mark tag to the selection.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "show-cleaned",
+      "label": "Show Cleaned Items",
+      "description": "All Items filtered to the mark tag, most recently modified first. Until some item carries the mark tag, Suzaku has no such tag to filter by and shows All Items unfiltered.",
+      "wasm": "plugin.wasm"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Fredddi43/suzaku-plugins/main/schema/catalog.schema.json",
+  "title": "Suzaku Plugin Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_version",
+    "repository",
+    "plugins"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "catalog_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "version",
+          "author",
+          "path",
+          "capabilities",
+          "description",
+          "manifest_url",
+          "files",
+          "requires"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^plugins/[a-z0-9][a-z0-9_-]{1,63}$"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ThemeOverride",
+                "ToolbarAction",
+                "InspectorPanel",
+                "ContextMenu",
+                "AutoTagger",
+                "BatchMacro",
+                "WasmModule",
+                "DeviceControl",
+                "RunnerPanel"
+              ]
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "manifest_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "url"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

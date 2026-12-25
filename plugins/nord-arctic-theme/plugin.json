@@ -1,0 +1,17 @@
+{
+  "id": "nord-arctic-theme",
+  "name": "Nord Arctic Theme",
+  "version": "1.1.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Original polar-slate palette with frost-cyan accents, inspired by Nordic winter light. Applies to the dark appearance (accent colors apply in both). Enable one theme plugin at a time.",
+  "capabilities": ["ThemeOverride"],
+  "theme_override": {
+    "accent": "#7FC4D6",
+    "accent_fill": "#46739A",
+    "bg": "#151A21",
+    "surface": "#1F2631",
+    "sidebar": "#1A2029",
+    "card": "#263040"
+  },
+  "actions": []
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "id": "library-stats-exporter",
+  "name": "Library Stats",
+  "version": "2.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Reads the live view snapshot inside a sandboxed WebAssembly module: a one-line view summary, a filter breakdown, a selection report, a fix for empty views, and a jump into the viewer for the selection. Read-only reports change nothing. Rust source in src/lib.rs.",
+  "capabilities": [
+    "ToolbarAction",
+    "WasmModule"
+  ],
+  "actions": [
+    {
+      "id": "summarize-view",
+      "label": "Summarize Current View",
+      "description": "Toast with matching vs. total items (and share), folder, search, selection, active filters, sort and layout. Changes nothing.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "filter-report",
+      "label": "Filter Report",
+      "description": "Lists every active filter, view mode and search one by one, with how much of the library survives them. Changes nothing.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "selection-report",
+      "label": "Selection Report",
+      "description": "Selected count, focused item, the id span of the selection, and viewer state. Changes nothing.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "widen-empty-view",
+      "label": "Fix Empty View",
+      "description": "Only when the view shows 0 items: clears the search and filters and returns to All Items. Otherwise it only reports the count.",
+      "wasm": "plugin.wasm"
+    },
+    {
+      "id": "open-selection",
+      "label": "Open Selection in Viewer",
+      "description": "Opens the focused item (or the first selected one) in the viewer; compares the first two when exactly two are selected.",
+      "wasm": "plugin.wasm"
+    }
+  ]
+}

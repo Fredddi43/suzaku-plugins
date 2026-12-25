@@ -1,0 +1,137 @@
+{
+  "id": "quick-triage-macros",
+  "name": "Quick Triage Macros",
+  "version": "2.0.0",
+  "author": "Friedemann Lipphardt",
+  "description": "Toolbar shortcuts for daily triage: untagged items, an unseen queue sorted lowest-rated first, 4★+ favorites, videos by size, a portrait reference pack, and the unsorted inbox. Pure declarative multi-step macros; nothing to install.",
+  "capabilities": [
+    "BatchMacro",
+    "ToolbarAction"
+  ],
+  "actions": [
+    {
+      "id": "triage-untagged",
+      "label": "Untagged Triage",
+      "description": "Open every item that has no tags yet.",
+      "action": {
+        "type": "navigate",
+        "target": "untagged"
+      }
+    },
+    {
+      "id": "untriaged-queue",
+      "label": "Untriaged Queue (unseen, 0★ first)",
+      "description": "All unseen items with no other filters, sorted by rating ascending so unrated (0★) items come first. Suzaku has no max-rating filter, so rated unseen items follow after the 0★ block.",
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "rating",
+          "dir": "asc"
+        },
+        {
+          "type": "set_filter",
+          "unseen_only": true
+        }
+      ]
+    },
+    {
+      "id": "top-favorites",
+      "label": "4★+ Favorites",
+      "description": "Favorites rated 4 stars or higher, best first, starting from a clean filter set.",
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "rating",
+          "dir": "desc"
+        },
+        {
+          "type": "set_filter",
+          "min_rating": 4,
+          "favourite_only": true
+        }
+      ]
+    },
+    {
+      "id": "large-videos",
+      "label": "Videos, Largest First",
+      "description": "Videos only, sorted by file size descending so the heaviest files (e.g. > 50 MB) are at the top. Suzaku has no size threshold filter, so smaller videos follow below.",
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "size",
+          "dir": "desc"
+        },
+        {
+          "type": "set_filter",
+          "kinds": [
+            "video"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portrait-reference-pack",
+      "label": "Portrait Reference Pack",
+      "description": "Portrait-orientation images rated 3★ or higher, best first.",
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "all"
+        },
+        {
+          "type": "clear_filters"
+        },
+        {
+          "type": "set_sort",
+          "key": "rating",
+          "dir": "desc"
+        },
+        {
+          "type": "set_filter",
+          "kinds": [
+            "image"
+          ],
+          "orientation": "portrait",
+          "min_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "unsorted-inbox",
+      "label": "Unsorted Inbox (newest first)",
+      "description": "Items not filed into any folder, newest imports first.",
+      "actions": [
+        {
+          "type": "navigate",
+          "target": "unsorted"
+        },
+        {
+          "type": "set_sort",
+          "key": "created",
+          "dir": "desc"
+        }
+      ]
+    }
+  ]
+}
